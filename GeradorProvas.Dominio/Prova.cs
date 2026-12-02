@@ -38,7 +38,6 @@ public class Prova
             throw new ArgumentException("A prova deve ter pelo menos uma questão.");
         }
 
-        // RN03: as questões da prova não se repetem.
         if (lista.Select(questao => questao.Id).Distinct().Count() != lista.Count)
         {
             throw new ArgumentException("A prova não pode ter questões repetidas.");

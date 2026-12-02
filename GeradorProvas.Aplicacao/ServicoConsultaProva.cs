@@ -9,8 +9,7 @@ public class ServicoConsultaProva
         _repositorio = repositorio;
     }
 
-    // RF05: devolve a prova guardada, com as mesmas questões e na mesma ordem (não sorteia de novo).
-    // RN06: se não existir, lança RecursoNaoEncontradoException (404).
+    // Busca uma prova já gerada pelo id
     public ProvaDto ObterPorId(int id)
     {
         var prova = _repositorio.ObterPorId(id)

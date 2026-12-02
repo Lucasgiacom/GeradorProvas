@@ -12,7 +12,6 @@ public class EmbaralhadorAleatorio : IEmbaralhador
         _aleatorio = aleatorio;
     }
 
-    // Devolve uma nova lista embaralhada (Fisher-Yates); a lista original não é alterada.
     public List<Questao> Embaralhar(IReadOnlyList<Questao> questoes)
     {
         var copia = questoes.ToArray();

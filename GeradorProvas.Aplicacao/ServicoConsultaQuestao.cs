@@ -11,7 +11,7 @@ public class ServicoConsultaQuestao
         _repositorio = repositorio;
     }
 
-    // RF02: consulta uma questão pelo id. RN06: se não existir, lança RecursoNaoEncontradoException (404).
+    // Busca uma questão pelo id
     public QuestaoDto ObterPorId(int id)
     {
         var questao = _repositorio.ObterPorId(id)
@@ -20,7 +20,7 @@ public class ServicoConsultaQuestao
         return ParaDto(questao);
     }
 
-    // RF03: lista as questões da disciplina; o conteúdo é opcional. Sem resultados, devolve lista vazia.
+    // Lista as questões de uma disciplina (o conteúdo é opcional)
     public List<QuestaoDto> Listar(string disciplina, string? conteudo)
     {
         if (string.IsNullOrWhiteSpace(disciplina))
@@ -35,7 +35,6 @@ public class ServicoConsultaQuestao
 
     private static QuestaoDto ParaDto(Questao questao)
     {
-        // RN04: alternativas na ordem do cadastro, com letras A, B, C...
         var alternativas = questao.Alternativas
             .Select((alternativa, posicao) => new AlternativaDto((char)('A' + posicao), alternativa.Texto))
             .ToList();

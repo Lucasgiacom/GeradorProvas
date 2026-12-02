@@ -16,7 +16,7 @@ public class QuestoesController : ControllerBase
         _servicoConsulta = servicoConsulta;
     }
 
-    // RF01 - POST /questoes
+    // POST /questoes - cadastra uma questão
     [HttpPost]
     public ActionResult Cadastrar(CadastroQuestaoDto dados)
     {
@@ -27,12 +27,11 @@ public class QuestoesController : ControllerBase
         }
         catch (ArgumentException ex)
         {
-            // RN01: dados inválidos -> 400
             return BadRequest(new { mensagem = ex.Message });
         }
     }
 
-    // RF02 - GET /questoes/{id}
+    // GET /questoes/{id} - busca uma questão pelo id
     [HttpGet("{id:int}")]
     public ActionResult<QuestaoDto> Obter(int id)
     {
@@ -42,12 +41,11 @@ public class QuestoesController : ControllerBase
         }
         catch (RecursoNaoEncontradoException ex)
         {
-            // RN06: questão inexistente -> 404
             return NotFound(new { mensagem = ex.Message });
         }
     }
 
-    // RF03 - GET /questoes?disciplina=POO II&conteudo=SOLID
+    // GET /questoes?disciplina=...&conteudo=... - lista as questões
     [HttpGet]
     public ActionResult<List<QuestaoDto>> Listar([FromQuery] string disciplina, [FromQuery] string? conteudo)
     {

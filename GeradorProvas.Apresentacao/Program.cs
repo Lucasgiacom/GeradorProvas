@@ -5,8 +5,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
-// Composição (injeção de dependência).
-// Os repositórios são Singleton para as listas sobreviverem entre requisições.
+// repositórios como Singleton para não perder os dados entre as requisições
 builder.Services.AddSingleton<IRepositorioQuestoes, RepositorioQuestoesEmMemoria>();
 builder.Services.AddSingleton<IRepositorioProvas, RepositorioProvasEmMemoria>();
 builder.Services.AddSingleton(Random.Shared);

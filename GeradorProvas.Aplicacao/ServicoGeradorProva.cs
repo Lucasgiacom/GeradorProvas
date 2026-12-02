@@ -18,25 +18,23 @@ public class ServicoGeradorProva
         _embaralhador = embaralhador;
     }
 
-    // Apenas gera a prova: filtra, verifica RN02, sorteia, cria a Prova com o próximo Id,
-    // adiciona ao repositório de provas e devolve o ProvaDto.
+    // Gera a prova sorteando questões da disciplina e dos conteúdos pedidos
     public ProvaDto GerarProva(GeracaoProvaDto dados)
     {
         ValidarDados(dados);
 
         var filtradas = _repositorioQuestoes.Filtrar(dados.Disciplina, dados.Conteudos);
 
-        // RN02: sem questões suficientes, a prova não é gerada.
+        // não tem questões suficientes para a prova
         if (filtradas.Count < dados.NumeroQuestoes)
         {
             throw new RegraNegocioException(
                 $"Não há questões suficientes para gerar a prova. Solicitadas: {dados.NumeroQuestoes}; disponíveis no filtro: {filtradas.Count}.");
         }
 
-        // RN03: sorteio sem repetição (embaralha e pega as N primeiras).
+        // embaralha e pega as N primeiras
         var sorteadas = _embaralhador.Embaralhar(filtradas).Take(dados.NumeroQuestoes);
 
-        // RN05: o id da prova é gerado pelo repositório de provas.
         var id = _repositorioProvas.ObterProximoId();
         var prova = new Prova(id, dados.Nome, dados.Disciplina, sorteadas);
 

@@ -3,15 +3,12 @@ using Fsg.ProgramacaoOrientadaObjetos.GeradorProvas.Dominio;
 
 namespace Fsg.ProgramacaoOrientadaObjetos.GeradorProvas.Infraestrutura;
 
-// Registrado como Singleton: a lista sobrevive entre as requisições.
 public class RepositorioQuestoesEmMemoria : IRepositorioQuestoes
 {
     private readonly List<Questao> _questoes = new();
     private readonly Lock _trava = new();
     private int _ultimoId;
 
-    // RN05: id inteiro sequencial gerado pelo repositório (1, 2, 3...).
-    // O id só é "consumido" em Adicionar, assim uma questão inválida não deixa buraco na sequência.
     public int ObterProximoId()
     {
         lock (_trava)
@@ -51,7 +48,7 @@ public class RepositorioQuestoesEmMemoria : IRepositorioQuestoes
             var resultado = _questoes
                 .Where(questao => string.Equals(questao.Disciplina, disciplina.Trim(), StringComparison.OrdinalIgnoreCase));
 
-            // O conteúdo é opcional: quando informado, restringe a lista.
+            // só filtra pelo conteúdo se ele foi informado
             if (!string.IsNullOrWhiteSpace(conteudo))
             {
                 resultado = resultado

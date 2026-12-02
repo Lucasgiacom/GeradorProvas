@@ -17,7 +17,7 @@ public class ProvasController : ControllerBase
         _servicoConsulta = servicoConsulta;
     }
 
-    // RF04 - POST /provas
+    // POST /provas - gera uma nova prova
     [HttpPost]
     public ActionResult<ProvaDto> Gerar(GeracaoProvaDto dados)
     {
@@ -28,7 +28,6 @@ public class ProvasController : ControllerBase
         }
         catch (RegraNegocioException ex)
         {
-            // RN02: questões insuficientes -> 422
             return UnprocessableEntity(new { mensagem = ex.Message });
         }
         catch (ArgumentException ex)
@@ -37,7 +36,7 @@ public class ProvasController : ControllerBase
         }
     }
 
-    // RF05 - GET /provas/{id}
+    // GET /provas/{id} - busca uma prova pelo id
     [HttpGet("{id:int}")]
     public ActionResult<ProvaDto> Obter(int id)
     {
@@ -47,7 +46,6 @@ public class ProvasController : ControllerBase
         }
         catch (RecursoNaoEncontradoException ex)
         {
-            // RN06: prova inexistente -> 404
             return NotFound(new { mensagem = ex.Message });
         }
     }

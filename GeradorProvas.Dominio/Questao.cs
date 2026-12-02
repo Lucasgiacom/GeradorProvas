@@ -13,7 +13,6 @@ public class Questao
     public string Enunciado { get; }
     public IReadOnlyList<Alternativa> Alternativas => _alternativas.AsReadOnly();
 
-    // RN01: a questão valida a si mesma e só é criada se todos os campos forem válidos.
     public Questao(int id, string disciplina, string conteudo, string enunciado, IEnumerable<Alternativa> alternativas)
     {
         if (id <= 0)

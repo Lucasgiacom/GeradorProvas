@@ -11,7 +11,7 @@ public class ServicoCadastroQuestao
         _repositorio = repositorio;
     }
 
-    // Apenas cadastra: obtém o próximo id, cria a Questao (que valida RN01) e a adiciona ao repositório.
+    // Cadastra a questão e devolve o id gerado
     public int Cadastrar(CadastroQuestaoDto dados)
     {
         if (dados is null)
