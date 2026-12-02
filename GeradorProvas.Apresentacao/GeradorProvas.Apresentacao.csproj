@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>Fsg.ProgramacaoOrientadaObjetos.GeradorProvas.Apresentacao</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GeradorProvas.Aplicacao\GeradorProvas.Aplicacao.csproj" />
+    <ProjectReference Include="..\GeradorProvas.Infraestrutura\GeradorProvas.Infraestrutura.csproj" />
+    <ProjectReference Include="..\GeradorProvas.Dominio\GeradorProvas.Dominio.csproj" />
+  </ItemGroup>
+
+</Project>

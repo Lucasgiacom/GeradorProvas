@@ -1,0 +1,250 @@
+@baseUrl = http://localhost:5080
+
+### RF01 - Cadastrar questão 1 (SOLID) -> 201 { "id": 1 }
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Qual princípio afirma que uma classe deve ter um único motivo para mudar?",
+  "alternativas": [
+    { "texto": "Princípio da Responsabilidade Única", "correta": true },
+    { "texto": "Princípio Aberto-Fechado", "correta": false },
+    { "texto": "Princípio da Inversão de Dependência", "correta": false }
+  ]
+}
+
+### RF01 - Cadastrar questão 2 (SOLID) -> 201
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Qual princípio diz que módulos de alto nível não devem depender de módulos de baixo nível?",
+  "alternativas": [
+    { "texto": "Princípio da Substituição de Liskov", "correta": false },
+    { "texto": "Princípio da Inversão de Dependência", "correta": true },
+    { "texto": "Princípio da Segregação de Interfaces", "correta": false },
+    { "texto": "Princípio da Responsabilidade Única", "correta": false }
+  ]
+}
+
+### RF01 - Cadastrar questão 3 (Design Patterns) -> 201
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina"  : "POO II",
+  "conteudo": "Design Patterns",
+  "enunciado": "Qual padrão encapsula algoritmos intercambiáveis?",
+  "alternativas": [
+    { "texto": "Singleton", "correta": false },
+    { "texto": "Strategy", "correta": true }
+  ]
+}
+
+### RF01 - Cadastrar questão 4 (Design Patterns) -> 201
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "Design Patterns",
+  "enunciado": "Qual padrão garante uma única instância de uma classe?",
+  "alternativas": [
+    { "texto": "Factory Method", "correta": false },
+    { "texto": "Observer", "correta": false },
+    { "texto": "Singleton", "correta": true },
+    { "texto": "Adapter", "correta": false },
+    { "texto": "Decorator", "correta": false }
+  ]
+}
+
+### RF01 - Cadastrar questão 5 (outro conteúdo, não entra no filtro) -> 201
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "Encapsulamento",
+  "enunciado": "Qual modificador restringe o acesso apenas à própria classe?",
+  "alternativas": [
+    { "texto": "public", "correta": false },
+    { "texto": "private", "correta": true },
+    { "texto": "protected", "correta": false }
+  ]
+}
+
+### RF01 - Cadastrar questão 6 (SOLID) -> 201
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Qual princípio diz que uma classe deve estar aberta para extensão e fechada para modificação?",
+  "alternativas": [
+    { "texto": "Princípio Aberto-Fechado", "correta": true },
+    { "texto": "Princípio da Responsabilidade Única", "correta": false },
+    { "texto": "Princípio da Segregação de Interfaces", "correta": false }
+  ]
+}
+
+### RF01 - Cadastrar questão 7 (SOLID) -> 201
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Qual princípio diz que uma subclasse deve poder substituir sua classe base sem quebrar o programa?",
+  "alternativas": [
+    { "texto": "Princípio da Inversão de Dependência", "correta": false },
+    { "texto": "Princípio da Substituição de Liskov", "correta": true },
+    { "texto": "Princípio Aberto-Fechado", "correta": false }
+  ]
+}
+
+### RF01 - Cadastrar questão 8 (SOLID) -> 201
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Qual princípio diz que nenhum cliente deve ser forçado a depender de métodos que não usa?",
+  "alternativas": [
+    { "texto": "Princípio da Segregação de Interfaces", "correta": true },
+    { "texto": "Princípio da Substituição de Liskov", "correta": false }
+  ]
+}
+
+### RF01 - Cadastrar questão 9 (Design Patterns) -> 201
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "Design Patterns",
+  "enunciado": "Qual padrão notifica vários objetos quando o estado de outro objeto muda?",
+  "alternativas": [
+    { "texto": "Adapter", "correta": false },
+    { "texto": "Observer", "correta": true },
+    { "texto": "Singleton", "correta": false }
+  ]
+}
+
+### RF01 - Cadastrar questão 10 (Design Patterns) -> 201
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "Design Patterns",
+  "enunciado": "Qual padrão converte a interface de uma classe em outra que o cliente espera?",
+  "alternativas": [
+    { "texto": "Adapter", "correta": true },
+    { "texto": "Strategy", "correta": false },
+    { "texto": "Observer", "correta": false }
+  ]
+}
+
+### RF01 - Cadastrar questão 11 (Design Patterns) -> 201
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "Design Patterns",
+  "enunciado": "Qual padrão adiciona responsabilidades a um objeto dinamicamente, sem alterar sua classe?",
+  "alternativas": [
+    { "texto": "Factory Method", "correta": false },
+    { "texto": "Decorator", "correta": true },
+    { "texto": "Singleton", "correta": false },
+    { "texto": "Observer", "correta": false }
+  ]
+}
+
+### RN01 - Duas alternativas corretas -> 400
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Questão inválida",
+  "alternativas": [
+    { "texto": "A", "correta": true },
+    { "texto": "B", "correta": true }
+  ]
+}
+
+### RN01 - Apenas uma alternativa -> 400
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Questão inválida",
+  "alternativas": [
+    { "texto": "Única", "correta": true }
+  ]
+}
+
+### RF02 - Consultar questão 1 -> 200 (com letraCorreta)
+GET {{baseUrl}}/questoes/1
+
+### RN06 - Consultar questão que não existe -> 404
+GET {{baseUrl}}/questoes/999
+
+### RF03 - Listar questões da disciplina -> 200 (11 questões)
+GET {{baseUrl}}/questoes?disciplina=POO%20II
+
+### RF03 - Listar questões da disciplina e do conteúdo -> 200 (5 questões de SOLID)
+GET {{baseUrl}}/questoes?disciplina=POO%20II&conteudo=SOLID
+
+### RF03 - Disciplina sem questões -> 200 com lista vazia
+GET {{baseUrl}}/questoes?disciplina=Banco%20de%20Dados
+
+### RF04 - Gerar prova com 10 questões de SOLID e Design Patterns -> 201
+# (o filtro encontra 10 questões: 1-4 e 6-11; a questão 5 é de outro conteúdo)
+POST {{baseUrl}}/provas
+Content-Type: application/json
+
+{
+  "nome": "Avaliação A1",
+  "disciplina": "POO II",
+  "conteudos": ["SOLID", "Design Patterns"],
+  "numeroQuestoes": 10
+}
+
+### RN02 - Mais questões do que existem no filtro -> 422
+POST {{baseUrl}}/provas
+Content-Type: application/json
+
+{
+  "nome": "Avaliação A1",
+  "disciplina": "POO II",
+  "conteudos": ["SOLID", "Design Patterns"],
+  "numeroQuestoes": 50
+}
+
+### RF04 - numeroQuestoes inválido -> 400
+POST {{baseUrl}}/provas
+Content-Type: application/json
+
+{
+  "nome": "Avaliação A1",
+  "disciplina": "POO II",
+  "conteudos": ["SOLID"],
+  "numeroQuestoes": 0
+}
+
+### RF05 - Consultar a prova gerada -> 200 (mesmas questões, na mesma ordem)
+GET {{baseUrl}}/provas/1
+
+### RN06 - Consultar prova que não existe -> 404
+GET {{baseUrl}}/provas/999
